@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cyan" data-design="a">
+<head>
+<meta charset="utf-8">
+<title>ZERO//SIGNAL</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app" class="booting">
+
+  <header id="bar">
+    <div class="brand"><span class="mark"></span><b>ZERO</b><i>//</i><b>SIGNAL</b><span class="tag">AUDIO WORKSTATION</span></div>
+    <div class="drag" id="drag"></div>
+    <div class="bar-tools">
+      <div class="themes" id="themes" title="Theme">
+        <button data-theme="cyan" aria-label="Cyan theme"></button>
+        <button data-theme="emerald" aria-label="Emerald theme"></button>
+        <button data-theme="amber" aria-label="Amber theme"></button>
+        <button data-theme="crimson" aria-label="Crimson theme"></button>
+      </div>
+      <button class="chip" id="pin" title="Keep this window above other windows">PIN</button>
+      <button class="wbtn" id="wmin" aria-label="Minimise"><svg viewBox="0 0 10 10"><path d="M1 5.5h8"/></svg></button>
+      <button class="wbtn" id="wmax" aria-label="Maximise"><svg viewBox="0 0 10 10"><path d="M1.5 1.5h7v7h-7z"/></svg></button>
+      <button class="wbtn close" id="wclose" aria-label="Close"><svg viewBox="0 0 10 10"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg></button>
+    </div>
+  </header>
+
+  <aside id="left" class="rail">
+    <section class="panel" id="p-link">
+      <h3><span>LINK</span><span>APPLE MUSIC</span></h3>
+      <div class="state"><span class="led" id="link-led"></span><span id="link-state">SEARCHING</span></div>
+      <dl class="kv">
+        <dt>AUDIO TAP</dt><dd id="tap-state">—</dd>
+        <dt>SOURCE</dt><dd id="tap-src">—</dd>
+        <dt>LIBRARY API</dt><dd id="api-state">—</dd>
+      </dl>
+    </section>
+
+    <section class="panel" id="p-ai">
+      <h3><span>AI ENGINE</span><span id="ai-model">—</span></h3>
+      <div class="state"><span class="led" id="ai-led"></span><span id="ai-state">OFFLINE</span><span class="dim right" id="ai-time"></span></div>
+      <dl class="kv">
+        <dt>RUNTIME</dt><dd id="ai-cli">—</dd>
+        <dt>TOOLS</dt><dd id="ai-mcp">—</dd>
+      </dl>
+    </section>
+
+    <section class="panel grow" id="p-signal">
+      <h3><span>SIGNAL</span><span id="sig-state">NO SIGNAL</span></h3>
+      <canvas id="spectrum" height="96"></canvas>
+      <div class="scale"><span>30</span><span>250</span><span>1K</span><span>4K</span><span>18K</span></div>
+      <div class="lr">
+        <label>L</label><div class="track"><i id="m-l"></i></div>
+        <label>R</label><div class="track"><i id="m-r"></i></div>
+      </div>
+      <div class="tri">
+        <div><label>BASS</label><div class="track"><i id="m-b"></i></div></div>
+        <div><label>MID</label><div class="track"><i id="m-m"></i></div></div>
+        <div><label>TREB</label><div class="track"><i id="m-t"></i></div></div>
+      </div>
+      <dl class="kv cols3">
+        <dt>PEAK</dt><dt>CENTROID</dt><dt>LEVEL</dt>
+        <dd id="r-peak">—</dd><dd id="r-cen">—</dd><dd id="r-rms">—</dd>
+      </dl>
+    </section>
+
+    <section class="panel" id="p-preset">
+      <h3><span>PRESET</span><span id="pre-idx">—</span></h3>
+      <div class="pre-name" id="pre-name">—</div>
+      <dl class="kv">
+        <dt>CLASS</dt><dd id="pre-cat">—</dd>
+        <dt>ROTATION</dt><dd id="pre-rot">—</dd>
+        <dt>FAVOURITES</dt><dd id="pre-favs">0</dd>
+      </dl>
+    </section>
+
+    <section class="panel" id="p-sys">
+      <h3><span>SYSTEM</span><span id="sys-state">—</span></h3>
+      <div class="stats">
+        <div><label>FPS</label><b id="t-fps">—</b></div>
+        <div><label>FRAME</label><b id="t-ms">—</b></div>
+        <div><label>CPU</label><b id="t-cpu">—</b></div>
+        <div><label>GPU</label><b id="t-gpu">—</b></div>
+        <div><label>MEM</label><b id="t-mem">—</b></div>
+      </div>
+    </section>
+  </aside>
+
+  <main id="center">
+    <div class="viz-head">
+      <span class="lbl">VISUALIZER</span><span class="dim" id="viz-engine"></span>
+      <span class="viz-name" id="viz-name"></span>
+    </div>
+    <div class="viewport-wrap">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <div id="viewport"><div class="viz-msg" id="viz-msg">INITIALISING VISUALIZER</div></div>
+    </div>
+    <div class="viz-ctl">
+      <button class="btn" id="pv-prev" title="Previous preset">&#9664; PREV</button>
+      <button class="btn" id="pv-next" title="Next preset (double-click the visualizer)">NEXT &#9654;</button>
+      <button class="btn" id="pv-fav" title="Add or remove this preset from favourites">&#9734; FAV</button>
+      <span class="sep"></span>
+      <button class="btn toggle" id="pv-auto" title="Rotate presets automatically">AUTO</button>
+      <button class="btn toggle" id="pv-favonly" title="Rotate through favourites only">FAV ONLY</button>
+      <span class="sep"></span>
+      <label class="field" title="Seconds each preset stays before rotating">HOLD<select id="pv-rot"><option>15</option><option>25</option><option>45</option><option>75</option><option>90</option><option>180</option></select></label>
+      <label class="field" title="Blend time between presets">BLEND<select id="pv-blend"><option value="0">CUT</option><option value="1.5">1.5s</option><option value="3">3s</option><option value="6">6s</option></select></label>
+      <label class="field" title="Frame-rate limit">FPS<select id="pv-fps"><option>24</option><option>30</option><option>45</option><option>60</option><option>90</option><option>120</option><option>144</option></select></label>
+    </div>
+  </main>
+
+  <aside id="right" class="rail">
+    <section class="panel deck">
+      <h3><span>NOW PLAYING</span><span id="np-status">IDLE</span></h3>
+      <div class="art-wrap"><div class="art" id="art"><svg viewBox="0 0 48 48" class="art-ph"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="5"/><path d="M24 2v6M24 40v6M2 24h6M40 24h6"/></svg></div></div>
+      <div class="meta">
+        <div class="title" id="np-title">NO TRACK</div>
+        <div class="artist" id="np-artist">Start something in Apple Music, or type a request below.</div>
+        <div class="album" id="np-album"></div>
+      </div>
+      <div class="progress" id="progress" title="Click to seek">
+        <div class="bar"><i id="prog-fill"></i></div>
+        <div class="times"><span id="t-pos">0:00</span><span id="t-rem">0:00</span></div>
+      </div>
+      <div class="transport">
+        <button id="tp-shuffle" class="tbtn sm" aria-label="Shuffle" title="Shuffle"><svg viewBox="0 0 20 20"><path d="M2 5h3.5l7 10H16M2 15h3.5l2.2-3.2M16 5h-3.5l-2.2 3.2M14 3l2.5 2L14 7M14 13l2.5 2-2.5 2"/></svg></button>
+        <button id="tp-prev" class="tbtn" aria-label="Previous" title="Previous"><svg viewBox="0 0 20 20"><path d="M5 4v12M16 4l-9 6 9 6z"/></svg></button>
+        <button id="tp-play" class="tbtn main" aria-label="Play or pause" title="Play / pause"><svg viewBox="0 0 20 20" id="ico-play"><path d="M6 3.5l11 6.5-11 6.5z"/></svg></button>
+        <button id="tp-next" class="tbtn" aria-label="Next" title="Next"><svg viewBox="0 0 20 20"><path d="M15 4v12M4 4l9 6-9 6z"/></svg></button>
+        <button id="tp-repeat" class="tbtn sm" aria-label="Repeat" title="Repeat"><svg viewBox="0 0 20 20"><path d="M4 9V7.5A2.5 2.5 0 016.5 5H16M16 11v1.5a2.5 2.5 0 01-2.5 2.5H4M14 3l2 2-2 2M6 13l-2 2 2 2"/></svg><em id="rep-one">1</em></button>
+      </div>
+    </section>
+    <section class="panel" id="p-mode">
+      <h3><span>LISTENING MODE</span><span id="mode-rot"></span></h3>
+      <div class="mode-name" id="mode-name">FLOW</div>
+      <div class="mode-brief" id="mode-brief"></div>
+    </section>
+  </aside>
+
+  <footer id="bottom">
+    <div class="term-head">
+      <div class="tab">AI TERMINAL</div>
+      <div class="term-status"><span class="led" id="term-led"></span><span id="term-state">STANDBY</span></div>
+      <div class="modes" id="modes" role="group" aria-label="Listening mode"></div>
+    </div>
+    <div class="term" id="term">
+      <div class="log" id="log"></div>
+      <form class="line" id="line" autocomplete="off">
+        <span class="prompt">zs&gt;</span>
+        <input id="input" type="text" spellcheck="false" autocomplete="off" aria-label="Command" placeholder="ask for music, or type help">
+      </form>
+    </div>
+  </footer>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>

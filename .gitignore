@@ -1,0 +1,32 @@
+# Build output
+bin/
+obj/
+dist/
+release/
+*.pdb
+
+# Fetched or built locally by scripts/ (see THIRD-PARTY-NOTICES.md); never committed
+.deps/
+native/
+presets/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.userprefs
+
+# Local settings, logs and captures
+*.log
+*.local.json
+.env
+.env.*
+settings.json
+history.jsonl
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
